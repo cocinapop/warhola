@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["velvet"]={
  "nombre": "Warhola Velvet",
  "sub": "Velvet Bitter",
  "tagline": "Artisan Bitter · Cítricos, ajenjo y especias",
+ "venta": "Un bitter artesanal de naranja, pomelo, canela y ajenjo. Amargo y especiado, para aperitivo y cócteles.",
  "lema": "Rojo terciopelo.",
  "accent": "#cc2a24",
  "intro": "Tenés en tus manos Warhola Velvet, el primer bitter de la línea. No es un gin: es un bitter artesanal, hecho por maceración de cáscaras de cítricos y especias, con ajenjo como nota característica y un toque de almíbar que equilibra el amargor. Se llama Velvet por su rojo, y su etiqueta es una versión propia de la clásica lata que pintó Warhol. Se toma con tónica, con jugo de naranja o sumado a un gin tonic. Descubrilo por capas, con la nariz y con el paladar. La historia se revela al final.",

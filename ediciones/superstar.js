@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["superstar"]={
  "nombre": "Warhola Gin",
  "sub": "Superstar",
  "tagline": "Homenaje a la Factory · Gin Contemporáneo",
+ "venta": "Limón recién cortado, lavanda y pepino. Fresco y floral, un homenaje pop a la Factory.",
  "lema": "Gin, compuesto como un perfume.",
  "accent": "#4b3fd0",
  "intro": "Tenés en tus manos Warhola Superstar, un gin contemporáneo de edición limitada. Un homenaje a la Factory de Andy Warhol y a Edie Sedgwick, su superstar de 1965. Es un gin floral, fresco y cítrico, de firma London Dry, pensado para descubrirse por capas: primero lo que se huele, después lo que se siente. La historia detrás de la etiqueta se revela al final de la cata.",

@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["play"]={
  "nombre": "Warhola Gin",
  "sub": "Play",
  "tagline": "Japanese style gin · Temporada 1999",
+ "venta": "Gin al estilo japonés con mandarina, melón, frutilla y menta. Frutal, fresco y divertido.",
  "lema": "Presioná Play.",
  "accent": "#e8318a",
  "intro": "Tenés en tus manos Warhola Play, un gin de espíritu arcade y noventoso, con diseño japonés y estética kawaii. Es fresco, frutal y muy veraniego: melón, frutilla, mandarina y un toque de lima sobre una base clásica de enebro, coriandro, angélica y regaliz, con tres tipos de menta, jengibre y una vainilla muy por debajo. Está pensado como un perfume: los aromas se disparan en distintos momentos y se abren mientras lo tomás. Descubrilo por capas, como quien pasa de nivel.",

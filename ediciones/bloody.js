@@ -6,6 +6,7 @@ window.WARHOLA_EDICIONES["bloody"]={
  "nombre": "Warhola Gin",
  "sub": "Edición Bloody",
  "tagline": "A Bloody Mary, Distilled · Gin de Autor",
+ "venta": "Un Bloody Mary hecho gin: tomate maduro, tallo de apio y pimienta tibia. Para tomarlo con hielo.",
  "lema": "A Bloody Mary, Distilled.",
  "accent": "#b3261e",
  "intro": "Tenés en tus manos la Edición Bloody de Warhola Gin. Un destilado de autor que rompe convenciones: capas, matices y acordes que vas a descubrir de a uno con tu nariz y tu paladar. La receta completa y la leyenda detrás de la etiqueta se revelan al final de la cata.",

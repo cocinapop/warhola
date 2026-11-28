@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["teddy"]={
  "nombre": "Warhola Old Tom Teddy",
  "sub": "Old Tom Teddy",
  "tagline": "Old Tom en barrica · El alma golosa de un oso",
+ "venta": "Un Old Tom en barrica, de alma golosa: banana, vainilla, cacao, café y miel.",
  "lema": "El alma golosa de un oso.",
  "accent": "#b8742e",
  "intro": "Tenés en tus manos Warhola Old Tom Teddy, un Old Tom pasado por barrica de roble, goloso y redondo. Tiene banana, vainilla, cacao, café y un honey shine, un destilado de miel, y está pensado como el alma golosa de un oso. Por eso viene en un frasco con forma de osito, con su gorrito verde y un pico de bartender para servirlo con calma. Es un gin para tomar con hielo, despacio. Descubrilo por capas, con la nariz y con el paladar. La historia, y qué es un Old Tom, se revelan al final.",

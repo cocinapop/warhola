@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["orange"]={
  "nombre": "Warhola Gin",
  "sub": "Orange",
  "tagline": "London Dry · Naranja y albahaca",
+ "venta": "London Dry de naranja recién exprimida y albahaca fresca, con un toque de anís. Fresco, cítrico y herbal.",
  "lema": "Naranja por fuera, clásico por dentro.",
  "accent": "#e05500",
  "intro": "Tenés en tus manos Warhola Orange, un London Dry de 40% inspirado en La naranja mecánica. Tiene el esqueleto clásico de un gin, con enebro, coriandro, angélica y regaliz, y encima una carga de naranja tan grande que casi se desborda, con albahaca fresca de nota anisada. Vas a descubrirlo por capas: primero lo que se huele, después lo que se siente. La historia de la etiqueta se revela al final de la cata.",

@@ -12,6 +12,7 @@ window.WARHOLA_EDICIONES["vodka"]={
  "nombre": "Warhola Vodka · Vera Orlova",
  "sub": "Vodka · Vera Orlova",
  "tagline": "Una bebida. Un personaje. Un universo por descubrir.",
+ "venta": "Vodka artesanal de papa, 40%. Notas florales y minerales. Se toma muy frío y solo.",
  "lema": "WARHOLA no formula bebidas. Compone experiencias que se descubren y se disfrutan.",
  "accent": "#c8401f",
  "imgBase": "img/vodka/",

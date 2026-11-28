@@ -9,6 +9,7 @@ window.WARHOLA_EDICIONES["rose-cucumber-almond"]={
  "nombre": "Warhola Gin",
  "sub": "Rose Cucumber Almond",
  "tagline": "Rosa, pepino y almendra · Gin de Autor",
+ "venta": "Rosa, pepino y almendra. Floral, fresco y cremoso, con un toque de miel de tilo.",
  "lema": "Un jardín en tres notas.",
  "accent": "#d9617a",
  "intro": "Tenés en tus manos la Edición Rose Cucumber Almond de Warhola Gin. Un gin de autor de firma London Dry contemporánea, con un perfil floral, fresco y dulce que lo vuelve distinto. Vas a descubrir sus capas y sus acordes de a uno, con tu nariz y tu paladar. La idea detrás de la etiqueta se revela al final de la cata.",

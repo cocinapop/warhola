@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["coke"]={
  "nombre": "Warhola Gin",
  "sub": "Coke",
  "tagline": "Notas de cola · Gin cristalino",
+ "venta": "Un gin que recuerda a una cola: cítricos, canela, anís estrellado y vainilla. Cristalino y especiado.",
  "lema": "El retrato de una cola.",
  "accent": "#d1241f",
  "intro": "Tenés en tus manos Warhola Coke, un gin cristalino de 40% pensado para evocar el sabor de una cola. Es fresco, veraniego y divertido: cítricos y especias sobre una base clásica de enebro, coriandro, angélica y regaliz. Así como Andy Warhol tomó la Coca-Cola y la retrató, acá se toma el sabor de una cola y se lo retrata en un gin. Vas a descubrirlo por capas, con la nariz y con el paladar. La historia se revela al final.",

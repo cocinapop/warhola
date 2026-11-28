@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["pure-soap"]={
  "nombre": "Warhola Gin",
  "sub": "Pure Soap",
  "tagline": "Un gin como un jabón · Lavate la mente",
+ "venta": "Lima fresca, coco, vainilla y flor de naranjo. Un gin limpio y suave, pensado para tomarlo con tónica.",
  "lema": "Lavate la mente.",
  "accent": "#168a9c",
  "intro": "Tenés en tus manos Warhola Pure Soap, un gin pensado como un jabón: fresco, limpio y cremoso. Está armado como un perfume, con coco rallado, lima, jengibre, vainilla y flor de naranjo sobre una base clásica de enebro, coriandro, angélica y regaliz. Viene en un dispenser de jabón de manos, con una botella de refill aparte, y su idea es lavarte la mente: despejarte de los líos del día y serenarte. Descubrilo por capas, con la nariz y con el paladar. Recordá que es un gin, no un jabón. La historia se revela al final.",

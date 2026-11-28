@@ -8,6 +8,7 @@ window.WARHOLA_EDICIONES["hop"]={
  "nombre": "Warhola Gin",
  "sub": "Hop",
  "tagline": "Gin con lúpulo Cascade · Patagonia",
+ "venta": "Gin con lúpulo Cascade de la Patagonia: pomelo, lúpulo y hierba fresca. Cítrico y de final seco.",
  "lema": "El lúpulo, fuera de la cerveza.",
  "accent": "#4f8a2f",
  "intro": "Tenés en tus manos Warhola Hop, un gin con lúpulo. El lúpulo es la planta que le da a la cerveza su aroma y su carácter, y acá se vuelve el director del gin: un lúpulo Cascade patagónico, con su perfil floral y de pomelo, reforzado con pomelo, limón y naranja, sobre una base de enebro, coriandro, angélica y regaliz. Es un gin sencillo a propósito, para que nada tape al lúpulo, y de lote muy chico. Descubrilo por capas, con la nariz y con el paladar. La historia del lúpulo se revela al final de la cata.",

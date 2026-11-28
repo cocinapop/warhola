@@ -14,6 +14,7 @@ window.WARHOLA_EDICIONES["swan"]={
  "nombre": "Warhola Swan",
  "sub": "Licor · Almendra, naranja y cacao",
  "tagline": "Tres notas. Una identidad.",
+ "venta": "Licor de almendra, naranja y cacao, 33,5%. Ámbar y muy aromático, de final dulce y sedoso. Para después de comer.",
  "lema": "WARHOLA no formula bebidas. Compone experiencias que se descubren y se disfrutan.",
  "accent": "#c98a3c",
  "imgBase": "img/swan/",
