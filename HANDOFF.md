@@ -38,3 +38,6 @@ Escaneo de QR con la cámara desde el panel 📺 (BarcodeDetector, o jsQR desde 
 
 ## Actualización 6 (v5)
 Introducción nueva al elegir una edición: portada con botella, título y tagline (3,8 s) y luego respiración corta (Inhalá/Exhalá, 3 s cada una). tv.html se recarga sola si cambia tv-version.txt (subir ese archivo con cada versión). control.html tiene un botón de demo que envía una cata de ejemplo (foto grande, círculo, acorde, cambio de acto) sin usar la app. En index.html la etiqueta VER pasó de v41 a v42 (es solo un texto visible, no una caché).
+
+## Actualización 7 (v6)
+Acceso corto a la tele: tv/index.html redirige a tv.html (se escribe .../warhola/tv). tv-sync.js muestra un botón grande 'Abrir la pantalla de tele' solo si detecta una tele (por el navegador: Android sin Mobile y sin pantalla táctil, Tizen, webOS, etc.) o con ?tele=1; probado con dispositivos simulados (celular y compu no lo muestran). Dirección de la app: https://cocinapop.github.io/warhola/
