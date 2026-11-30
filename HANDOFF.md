@@ -47,3 +47,6 @@ Conexión honesta: tv.html envía un latido cada 15 s (fila sala+':tv' en tv_est
 
 ## Versión estable v8 (vuelta atrás pedida por el dueño)
 Se retiraron las versiones 6 y 7 (dirección corta con detección de tele, chequeo de 'tele encontrada' con latido) porque no funcionaron bien al subirlas. v8 equivale a la v5 (conexión por QR o código desde el 📺, escaneo con cámara, círculo de productos, respiración corta tras la portada de la edición, demo en control.html) con los scripts numerados ?v=8. No agregar funciones nuevas hasta que el dueño confirme que esta versión funciona en su tele.
+
+## v9
+Corrección: tv.html ya no se 'conecta sola' mostrando el último estado guardado. Al abrirse genera un código de sala nuevo, reinicia su fila en tv_estado a 'portada' y recién después escucha, así siempre muestra la portada con el QR hasta que un celular se enlaza. (W.sala(true) en tv-comun.js). Causa: el código se guardaba en localStorage y Supabase conservaba el último estado de la cata anterior.

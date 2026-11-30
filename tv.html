@@ -38,14 +38,14 @@ h1{font-weight:400;font-size:8vmin;line-height:1.05}h2{font-weight:400;font-styl
 #itr{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0b0a;opacity:0;pointer-events:none;transition:opacity .8s}#itr.on{opacity:1}#itr>.bg{position:absolute;inset:-5%;background-size:cover;background-position:center;filter:blur(2.5vmin) brightness(.35)}#itr .bt{position:relative;height:52vmin;max-width:80vw;object-fit:contain;animation:zoom 1.2s}#itr h1,#itr h2{position:relative;text-align:center}#itr h1{margin-top:3vmin}
 #fs{position:fixed;right:10px;bottom:10px;opacity:.15;cursor:pointer;font:14px system-ui;background:none;border:1px solid #888;color:#fff;padding:6px 10px}
 </style></head><body>
-<div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="sndh">TV v8 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
+<div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="sndh">TV v9 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
 <script src="tienda.js" onerror="void 0"></script>
 <script src="ediciones/indice.js"></script>
-<script src="tv-escenas.js?v=8" onerror="void 0"></script>
-<script src="tv-comun.js?v=8"></script>
+<script src="tv-escenas.js?v=9" onerror="void 0"></script>
+<script src="tv-comun.js?v=9"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-var W=WARHOLA_TV,SALA=W.sala(),V=document.getElementById("v"),ED={},BOT={},car=null,sh=null,cur="portada",stageKey="";
+var W=WARHOLA_TV,SALA=W.sala(true),V=document.getElementById("v"),ED={},BOT={},car=null,sh=null,cur="portada",stageKey="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function put(h,cb){V.style.opacity=0;setTimeout(function(){V.innerHTML=h;V.style.opacity=1;if(cur=="portada")qr();if(cb)cb()},300)}
 function link(){return location.href.replace(/tv\.html.*$/,"")+"index.html?tv="+SALA}
@@ -66,7 +66,7 @@ function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)
 function tone(f,t,d,v,ty,at){var c=snd&&au();if(!c)return;var o=c.createOscillator(),g=c.createGain(),n=c.currentTime+(t||0);o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(Math.min(.6,(v||.15)*2.4),n+(at||.02));g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d+.05)}
 var SFX={nota:function(){tone(660,0,.4,.12);tone(990,.08,.5,.08)},acorde:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.11,1.3,.12,"triangle")})},acto:function(){tone(220,0,.9,.1,"sine",.3);tone(330,.12,1,.07,"sine",.3)},tic:function(){tone(880,0,.12,.07)},ya:function(){tone(523,0,.9,.13);tone(784,.12,1.1,.1)},inh:function(){tone(196,0,3,.08,"sine",2.2)},exh:function(){tone(147,0,3,.07,"sine",.3)}};
 function duck(on){if(MU)MU.volume=on?.06:((window.WARHOLA_AUDIO||{}).vol||.25)}
-function unlock(){if(snd)return;snd=1;au();var b=document.getElementById("snd");if(b)b.textContent="Sonido activado";var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v8 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
+function unlock(){if(snd)return;snd=1;au();var b=document.getElementById("snd");if(b)b.textContent="Sonido activado";var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v9 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
 ["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,unlock)});
 function moment(h,ms){var m=document.getElementById("pop");m.innerHTML=h;m.className="on";clearTimeout(popT);popT=setTimeout(function(){m.className=""},ms||3500)}
 function burst(){var s="";for(var i=0;i<16;i++){var a=Math.random()*6.28,r=25+Math.random()*30;s+='<i class="pt" style="--x:'+Math.round(Math.cos(a)*r)+'vmin;--y:'+Math.round(Math.sin(a)*r)+'vmin"></i>'}return s}
@@ -121,6 +121,6 @@ function cata(e){var d=e.datos||{},E=ED[e.edicion];if(!E)return;var a=+d.a||0,k=
 function show(e){cur=e.modo;clearInterval(car);if(e.modo!="cata"){stageKey="";clearInterval(sh);played={};EDC="";var av=document.getElementById("av");av.pause();av.style.display="none"}
  if(e.modo=="cata")cata(e);else if(e.modo=="edicion")edicion(e.edicion);else if(e.modo=="botanico")botanico(e.botanico);
  else if(e.modo=="carrusel"){var ks=Object.keys(ED).filter(function(k){return k[0]!="_"}),i=0;edicion(ks[0]);car=setInterval(function(){i=(i+1)%ks.length;edicion(ks[i])},9000)}else portada()}
-var VER="8";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
-W.eds(function(e){ED=e;W.bots(function(a){a.forEach(function(b){BOT[b.id]=b});portada();W.listen(SALA,show)})});
+var VER="9";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
+W.eds(function(e){ED=e;W.bots(function(a){a.forEach(function(b){BOT[b.id]=b});portada();Promise.resolve(W.send(SALA,{modo:"portada"})).catch(function(){}).then(function(){W.listen(SALA,show)})})});
 </script></body></html>

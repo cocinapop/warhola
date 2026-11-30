@@ -7,7 +7,7 @@ W.on=!!(C.url&&C.anonKey);
 function H(){var h={apikey:C.anonKey,"Content-Type":"application/json"};if(C.anonKey.indexOf("sb_")!==0)h.Authorization="Bearer "+C.anonKey;return h}
 function U(){return C.url.replace(/\/$/,"")+"/rest/v1/tv_estado"}
 var bc=window.BroadcastChannel?new BroadcastChannel("warhola-tv"):null;
-W.sala=function(){var q=new URLSearchParams(location.search).get("sala");if(q)return q.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);var s="";try{s=localStorage.getItem("warhola.sala")||""}catch(e){}if(!s){s=Math.random().toString(36).slice(2,6).toUpperCase();try{localStorage.setItem("warhola.sala",s)}catch(e){}}return s};
+W.sala=function(fresh){var q=new URLSearchParams(location.search).get("sala");if(q)return q.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);var s="";if(!fresh){try{s=localStorage.getItem("warhola.sala")||""}catch(e){}}if(!s){s=Math.random().toString(36).slice(2,6).toUpperCase();try{localStorage.setItem("warhola.sala",s)}catch(e){}}return s};
 W.send=function(sala,est){est.sala=sala;est.actualizado=new Date().toISOString();if(bc)bc.postMessage(est);if(!W.on)return Promise.resolve();return fetch(U()+"?on_conflict=sala",{method:"POST",headers:Object.assign(H(),{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(est)})};
 W.listen=function(sala,cb){var last="";function got(e){if(!e||e.sala!==sala)return;var k=[e.modo,e.edicion,e.botanico,e.actualizado,JSON.stringify(e.datos||0)].join("|");if(k===last)return;last=k;cb(e)}
 if(bc)bc.onmessage=function(m){got(m.data)};
