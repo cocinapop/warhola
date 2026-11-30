@@ -10,3 +10,7 @@ window.WARHOLA_ESCENAS={
    También se puede pisar por edición: orange:{a1:"naranja-nariz.mp4"} */
 window.WARHOLA_AVATAR={base:"avatar/",respira:"",inicio:"",a1:"",a2:"",a3:"",a4:"",a5:"",a6:"",a7:"",
   acierto:["acierto_01.mp4","acierto_02.mp4","acierto_03.mp4"],impulso:["impulso_01.mp4","impulso_02.mp4","impulso_03.mp4"]};
+
+/* Sonido. La tele ya trae sonidos propios (notas, acordes, cambio de acto, cuenta regresiva, respiración).
+   Si querés música de ambiente, subí un mp3 liviano a la carpeta audio/ y escribilo acá. vol va de 0 a 1. */
+window.WARHOLA_AUDIO={musica:"",vol:.25};
