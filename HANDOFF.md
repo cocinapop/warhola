@@ -41,3 +41,6 @@ Introducción nueva al elegir una edición: portada con botella, título y tagli
 
 ## Actualización 7 (v6)
 Acceso corto a la tele: tv/index.html redirige a tv.html (se escribe .../warhola/tv). tv-sync.js muestra un botón grande 'Abrir la pantalla de tele' solo si detecta una tele (por el navegador: Android sin Mobile y sin pantalla táctil, Tizen, webOS, etc.) o con ?tele=1; probado con dispositivos simulados (celular y compu no lo muestran). Dirección de la app: https://cocinapop.github.io/warhola/
+
+## Actualización 8 (v7)
+Conexión honesta: tv.html envía un latido cada 15 s (fila sala+':tv' en tv_estado) y la app (tv-sync.js, vía W.peek en tv-comun.js) comprueba si hay una tele escuchando: 🟢 tele encontrada / 🔴 nadie con ese código / ⚠ sin Supabase. Antes el ícono se ponía verde con solo tener un código guardado. Si falla el QR (sin internet o sin la librería) la tele muestra un aviso en su lugar. Todo versionado como v7.
