@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WARHOLA · Control de TV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0b0a;color:#f5eedf;font-family:system-ui,sans-serif;padding:16px 16px 60px}
+h1{font:400 28px Georgia,serif;margin:0}small{color:#caa055;letter-spacing:.2em}h3{font:400 13px system-ui;letter-spacing:.15em;color:#998e82;text-transform:uppercase;margin:22px 0 8px}
+button{font:inherit;color:inherit;background:#15110f;border:1px solid #2b231e;padding:14px;border-radius:8px;width:100%;text-align:left;margin-bottom:8px}button:active{background:#b3261e}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g button{margin:0}input{width:100%;padding:12px;background:#15110f;border:1px solid #2b231e;color:#fff;border-radius:8px;margin-bottom:8px}
+#st{font-size:13px;color:#998e82;margin-top:6px}
+</style></head><body>
+<h1>WARHOLA · TV</h1><small id="sala"></small><div id="st"></div>
+<h3>Pantalla</h3><div class="g"><button onclick="go({modo:'portada'})">Portada</button><button onclick="go({modo:'carrusel'})">Carrusel</button></div>
+<h3>Ediciones</h3><div id="eds"></div>
+<h3>Botánicos</h3><input id="q" placeholder="Buscar botánico" oninput="bots()"><div class="g" id="bt"></div>
+<script src="tienda.js" onerror="void 0"></script>
+<script src="ediciones/indice.js"></script>
+<script src="tv-comun.js?v=4"></script>
+<script>
+var W=WARHOLA_TV,SALA=W.sala(),BL=[];
+document.getElementById("sala").textContent="SALA "+SALA;
+document.getElementById("st").textContent=W.on?"Conectado a Supabase":"Sin Supabase: solo prueba entre pestañas de este navegador";
+function go(e){W.send(SALA,e).then(function(){document.getElementById("st").textContent="Enviado ✓"}).catch(function(){document.getElementById("st").textContent="No se pudo enviar"})}
+function bots(){var q=document.getElementById("q").value.toLowerCase();document.getElementById("bt").innerHTML=BL.filter(function(b){return !q||b.n.toLowerCase().indexOf(q)>=0}).map(function(b){return '<button data-id="'+b.id+'">'+b.n+'</button>'}).join("")}
+document.getElementById("bt").onclick=function(e){var id=e.target.dataset&&e.target.dataset.id;if(id)go({modo:"botanico",botanico:id})};
+W.eds(function(ED){document.getElementById("eds").innerHTML=Object.keys(ED).filter(function(k){return k[0]!="_"}).map(function(k){return '<button data-id="'+k+'">'+(ED[k].sub||k)+'</button>'}).join("");document.getElementById("eds").onclick=function(e){var id=e.target.dataset&&e.target.dataset.id;if(id)go({modo:"edicion",edicion:id})}});
+W.bots(function(a){BL=a;bots()});
+</script></body></html>
