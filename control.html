@@ -9,11 +9,11 @@ button{font:inherit;color:inherit;background:#15110f;border:1px solid #2b231e;pa
 </style></head><body>
 <h1>WARHOLA · TV</h1><small id="sala"></small><div id="st"></div>
 <h3>Pantalla</h3><div class="g"><button onclick="go({modo:'portada'})">Portada</button><button onclick="go({modo:'carrusel'})">Carrusel</button></div>
-<h3>Ediciones</h3><div id="eds"></div>
+<h3>Probar efectos</h3><button onclick="demo()">▶ Demo de la cata: foto, círculo, acorde y sonidos</button><h3>Ediciones</h3><div id="eds"></div>
 <h3>Botánicos</h3><input id="q" placeholder="Buscar botánico" oninput="bots()"><div class="g" id="bt"></div>
 <script src="tienda.js" onerror="void 0"></script>
 <script src="ediciones/indice.js"></script>
-<script src="tv-comun.js?v=3"></script>
+<script src="tv-comun.js?v=5"></script>
 <script>
 var W=WARHOLA_TV,SALA=W.sala(),BL=[];
 document.getElementById("sala").textContent="SALA "+SALA;
@@ -21,6 +21,11 @@ document.getElementById("st").textContent=W.on?"Conectado a Supabase":"Sin Supab
 function go(e){W.send(SALA,e).then(function(){document.getElementById("st").textContent="Enviado ✓"}).catch(function(){document.getElementById("st").textContent="No se pudo enviar"})}
 function bots(){var q=document.getElementById("q").value.toLowerCase();document.getElementById("bt").innerHTML=BL.filter(function(b){return !q||b.n.toLowerCase().indexOf(q)>=0}).map(function(b){return '<button data-id="'+b.id+'">'+b.n+'</button>'}).join("")}
 document.getElementById("bt").onclick=function(e){var id=e.target.dataset&&e.target.dataset.id;if(id)go({modo:"botanico",botanico:id})};
-W.eds(function(ED){document.getElementById("eds").innerHTML=Object.keys(ED).filter(function(k){return k[0]!="_"}).map(function(k){return '<button data-id="'+k+'">'+(ED[k].sub||k)+'</button>'}).join("");document.getElementById("eds").onclick=function(e){var id=e.target.dataset&&e.target.dataset.id;if(id)go({modo:"edicion",edicion:id})}});
+var ED0={};
+function demo(){var id=ED0.orange?"orange":Object.keys(ED0)[0],E=ED0[id];if(!E)return;var ac=E.acordes||[],A=ac[0]||[],ns=(E.notas||[]).map(function(n){return n.id}),x=ns.filter(function(i){return i!==A[0]&&i!==A[1]})[0];
+ function d(o){var b={a:1,n:[],b:[],rn:[],P:[[],[],[],[]],ck:0,xp:0,lv:"Aprendiz",co:[],tm:null};for(var k in o)b[k]=o[k];return{modo:"cata",edicion:id,datos:b}}
+ var seq=[[0,d({a:0})],[13000,d({a:1})],[15000,d({a:1,n:[x],xp:10})],[19000,d({a:1,n:[x,A[0]],xp:20})],[22500,d({a:1,n:[x,A[0],A[1]],xp:45,co:[A[2]]})],[31000,d({a:2,n:[x,A[0],A[1]],xp:45,co:[A[2]]})],[36000,d({a:3,n:[x,A[0],A[1]],xp:45,co:[A[2]]})]];
+ seq.forEach(function(s){setTimeout(function(){W.send(SALA,s[1])},s[0])});document.getElementById("st").textContent="Demo en marcha (unos 40 segundos). Mirá la tele."}
+W.eds(function(ED){ED0=ED;document.getElementById("eds").innerHTML=Object.keys(ED).filter(function(k){return k[0]!="_"}).map(function(k){return '<button data-id="'+k+'">'+(ED[k].sub||k)+'</button>'}).join("");document.getElementById("eds").onclick=function(e){var id=e.target.dataset&&e.target.dataset.id;if(id)go({modo:"edicion",edicion:id})}});
 W.bots(function(a){BL=a;bots()});
 </script></body></html>

@@ -23,3 +23,18 @@ Una sola biblioteca de Charlie para las 12 ediciones. Charlie es un evento puntu
 
 ## Nota de integración (versión v42 del proyecto)
 Esta carpeta ya trae las dos líneas agregadas a index.html (después de tienda.js). Verificado en el código: index.html usa window.WARHOLA_TIENDA.supabase.url y .anonKey (coincide con tv-comun.js); existen xp(), lvl() y coll() (coll devuelve los nombres de los acordes); S.a, S.n, S.b, S.rn, S.P, S.ck y S.tm existen; la edición actual sale de window.EID (parámetro ?edition= o ?e= de la URL). Falta solo tienda.js, que va en esta misma carpeta.
+
+## Actualización 2 (probado por el dueño: conecta y funciona)
+Fotos verticales: se muestran enteras sobre fondo difuso. Sonido: efectos sintéticos (nota, acorde, cambio de acto, cuenta regresiva, respiración) tras un clic o tecla en la tele; música opcional en tv-escenas.js (WARHOLA_AUDIO). Momentos animados a pantalla completa al elegir una nota (foto del botánico), al descubrir un acorde (dos botánicos que se unen + partículas) y al cambiar de acto.
+
+## Actualización 3
+El botón 📺 de tv-sync.js ahora está siempre visible (arrastrable): abre un panel con la dirección de tv.html para copiar y un campo para escribir el código de sala, además del QR. Probado con un navegador simulado (abrir panel, conectar, desconectar).
+
+## Actualización 4
+Versión visible (tele v3) y aviso de sonido en la tele; los scripts se cargan con ?v=3 para evitar copias viejas en caché (subir el número en index.html, tv.html y control.html cuando se actualice). Sonido de confirmación al activar. Causa de la pastilla vieja en el celular: caché del navegador/GitHub Pages.
+
+## Actualización 5 (v4)
+Escaneo de QR con la cámara desde el panel 📺 (BarcodeDetector, o jsQR desde cdnjs como alternativa; requiere HTTPS y permiso de cámara; NO probado con cámara real). Selección de productos: foto grande 2,3 s, luego entra a un círculo central, y tras 6,5 s sin nuevas selecciones el círculo baja a la fila inferior; al cambiar de acto baja enseguida. Sonido más fuerte y el cartel de la tele muestra el estado del audio (running/suspended). Versión de scripts ?v=4.
+
+## Actualización 6 (v5)
+Introducción nueva al elegir una edición: portada con botella, título y tagline (3,8 s) y luego respiración corta (Inhalá/Exhalá, 3 s cada una). tv.html se recarga sola si cambia tv-version.txt (subir ese archivo con cada versión). control.html tiene un botón de demo que envía una cata de ejemplo (foto grande, círculo, acorde, cambio de acto) sin usar la app. En index.html la etiqueta VER pasó de v41 a v42 (es solo un texto visible, no una caché).
