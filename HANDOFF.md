@@ -44,3 +44,6 @@ Acceso corto a la tele: tv/index.html redirige a tv.html (se escribe .../warhola
 
 ## Actualización 8 (v7)
 Conexión honesta: tv.html envía un latido cada 15 s (fila sala+':tv' en tv_estado) y la app (tv-sync.js, vía W.peek en tv-comun.js) comprueba si hay una tele escuchando: 🟢 tele encontrada / 🔴 nadie con ese código / ⚠ sin Supabase. Antes el ícono se ponía verde con solo tener un código guardado. Si falla el QR (sin internet o sin la librería) la tele muestra un aviso en su lugar. Todo versionado como v7.
+
+## Versión estable v8 (vuelta atrás pedida por el dueño)
+Se retiraron las versiones 6 y 7 (dirección corta con detección de tele, chequeo de 'tele encontrada' con latido) porque no funcionaron bien al subirlas. v8 equivale a la v5 (conexión por QR o código desde el 📺, escaneo con cámara, círculo de productos, respiración corta tras la portada de la edición, demo en control.html) con los scripts numerados ?v=8. No agregar funciones nuevas hasta que el dueño confirme que esta versión funciona en su tele.

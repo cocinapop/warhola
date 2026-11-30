@@ -15,6 +15,5 @@ function poll(){fetch(U()+"?select=*&sala=eq."+encodeURIComponent(sala),{headers
 if(W.on){poll();setInterval(poll,1500)}};
 W.eds=function(cb){var ids=(window.WARHOLA_INDICE||[]).map(function(e){return e.id}),n=ids.length;if(!n)return cb({});ids.forEach(function(id){var s=document.createElement("script");s.src="ediciones/"+id+".js";s.onload=s.onerror=function(){if(!--n){var D=window.WARHOLA_EDICIONES||{};Object.keys(D).forEach(function(k){if(!D[k].id)D[k].id=k});cb(D)}};document.head.appendChild(s)})};
 W.bots=function(cb){fetch("laboratorio.js").then(function(r){return r.text()}).then(function(t){var a=[],re=/\bb\("([\w-]+)","([^"]+)"/g,m;while(m=re.exec(t))if(m[1]!=="id")a.push({id:m[1],n:m[2]});cb(a)}).catch(function(){cb([])})};
-W.peek=function(sala,cb){if(!W.on)return cb(undefined);fetch(U()+"?select=actualizado&sala=eq."+encodeURIComponent(sala+":tv"),{headers:H(),cache:"no-store"}).then(function(r){return r.ok?r.json():[]}).then(function(a){cb(a[0]?Date.now()-new Date(a[0].actualizado).getTime():null)}).catch(function(){cb(null)})};
 W.hero=function(E){var im=E.imagenes||{},f=im.hero||im.bottle;return f?(E.imgBase||"img/"+E.id+"/")+f:""};
 })();
