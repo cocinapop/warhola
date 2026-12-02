@@ -105,5 +105,5 @@ function act(a,d){
 var st=document.createElement("style");
 st.textContent=".lhero{object-position:50% 30%;max-height:520px}";
 document.head.appendChild(st);
-window.WARHOLA_LICOR={view:view,nav:nav,act:act};
+window.WARHOLA_LICOR={view:view,nav:nav,act:act,state:function(){return{st:V.st,pick:V.pick,opc:OPC,pasos:PASOS}}};
 })();

@@ -133,5 +133,5 @@ st.textContent=".vdraft{border:1px dashed var(--gold);color:var(--mute);padding:
 +".vstep{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.vstep:last-of-type{border-bottom:0}.vstep i{flex:none;width:26px;height:26px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:13px}"
 +".vseg{margin:0 0 12px}.vnav{display:flex;gap:10px}.vnav .btn{margin-top:4px}";
 document.head.appendChild(st);
-window.WARHOLA_VODKA={view:view,nav:nav,act:act};
+window.WARHOLA_VODKA={view:view,nav:nav,act:act,state:function(){return{st:V.st,pick:V.pick,opc:OPC,pasos:PASOS}}};
 })();

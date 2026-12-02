@@ -50,3 +50,14 @@ Se retiraron las versiones 6 y 7 (dirección corta con detección de tele, chequ
 
 ## v9
 Corrección: tv.html ya no se 'conecta sola' mostrando el último estado guardado. Al abrirse genera un código de sala nuevo, reinicia su fila en tv_estado a 'portada' y recién después escucha, así siempre muestra la portada con el QR hasta que un celular se enlaza. (W.sala(true) en tv-comun.js). Causa: el código se guardaba en localStorage y Supabase conservaba el último estado de la cata anterior.
+
+## v10
+- Notas que se desmarcan: la tele ya no 'recuerda' para siempre las notas vistas; si se saca una nota y se vuelve a marcar, reacciona de nuevo (y la nota sacada desaparece del círculo y de la cola).
+- Notas con más de una foto (p. ej. b5 de Orange, foto:['angelica','enebro']): se usa la primera.
+- Swan (licor) y Vodka: licor.js y vodka.js exponen state() (paso, selecciones, opciones). tv-sync.js lo lee y envía paso, título, texto guía y aromas marcados (con foto si existe en img/botanicos/<nombre sin tildes>.webp). La tele muestra paso X de 7, el texto guía y arma el círculo con lo marcado. Clips de avatar por paso: claves s_pres, s_copa, s_vista, s_nariz, s_boca, s_final, s_cierre en tv-escenas.js (WARHOLA_AVATAR).
+- Acto 5 (Huella sensorial): la tele dibuja el diagrama radar grande con los ejes de la edición (E.ejes) y los valores S.rd, animado, con el eje cambiado resaltado y un mensaje. 
+- Probado corriendo index.html real en jsdom (Orange, Swan, Vodka) y pasando los estados capturados por tv-sync.js a tv.html. Pendientes: acto 2 (gustos S.gu, retrogusto), acto 3 (pirámide dibujada), acto 6 y 7 (cóctel y perfect serve) como pantallas más ricas.
+- Archivos a subir: tv.html, tv-sync.js, index.html, licor.js, vodka.js, control.html, tv-version.txt. Versión 10.
+
+## Producción de contenido
+GUION-PRODUCCION-FLOW.md: inventario de imágenes/videos/avatar, formato 16:9, nombres de carpeta (escenas/<edicion>/<momento>-<n>.jpg, escenas/comun/..., avatar/<clave>.mp4), prioridades y plantilla de prompts. Pendiente técnico para Claude cuando haya material: soportar la lista común 'comun' en tv-escenas.js/tv.html y generar tv-escenas.js desde el repositorio.
