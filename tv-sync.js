@@ -16,7 +16,7 @@ var E0=window.E||{};
 if(E0.tipo==="licor"||E0.tipo==="vodka"){try{var M=E0.tipo==="licor"?window.WARHOLA_LICOR:window.WARHOLA_VODKA,m=M&&M.state&&M.state();
  if(m){var n=[],pn={};["vista","nariz","boca","final"].forEach(function(k){(m.pick[k]||[]).forEach(function(j){var l=m.opc[k][j],i2=k+":"+j;n.push(i2);pn[i2]={l:l,f:slug(l)}})});
  var p=m.pasos[m.st]||{};return{modo:"cata",edicion:id,datos:{tipo:E0.tipo,a:m.st,k:p.k,t:p.t,c:p.d||"",ns:m.pasos.length,n:n,pn:pn,b:[],rn:[],P:[],ck:0,xp:0,lv:"",co:[],tm:null,rd:[]}}}}catch(e){}}
-return{modo:"cata",edicion:id,datos:{a:S.a||0,n:S.n||[],b:S.b||[],rn:S.rn||[],P:S.P||[],ck:S.ck||0,xp:x,lv:lv,co:co,tm:tm,rd:(S.rd||[]).slice()}}}
+return{modo:"cata",edicion:id,datos:{a:S.a||0,n:S.n||[],b:S.b||[],rn:S.rn||[],P:S.P||[],ck:S.ck||0,xp:x,lv:lv,co:co,tm:tm,rd:(S.rd||[]).slice(),sv:(S.gar!=null&&S.rat!=null&&S.dsh!=null)?1:0,sl:S.sealOn?1:0}}}
 function qrCode(t){var m=String(t||"").match(/[?&]tv=([A-Za-z0-9]{3,8})/);return m?cl(m[1]):""}
 function scan(done,fail){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail("Este navegador no deja usar la cámara. Escribí el código a mano.");return}
@@ -52,7 +52,7 @@ function render(){box.innerHTML='<div style="font-weight:600;margin-bottom:6px">
  +'<button id="tvq" style="width:100%;padding:11px;margin-bottom:10px;background:#caa055;color:#0d0b0a;border:0;border-radius:8px;font:600 15px system-ui">📷 Escanear el QR de la tele</button><div style="color:#b9ad9d;margin-bottom:6px">O hacelo a mano:</div><div style="color:#b9ad9d">1. En la tele (o la compu) abrí esta dirección:</div><input id="tvu" readonly value="'+TVURL+'" style="width:100%;margin:6px 0;padding:8px;background:#0d0b0a;color:#f5eedf;border:1px solid #3a2f27;border-radius:8px;font:12px system-ui"><button id="tvc" style="width:100%;padding:9px;margin-bottom:10px;background:#caa055;color:#0d0b0a;border:0;border-radius:8px;font:600 14px system-ui">Copiar dirección</button>'
  +'<div style="color:#b9ad9d">2. Escribí el código que aparece en la pantalla:</div><input id="tvk" maxlength="8" autocapitalize="characters" placeholder="CÓDIGO" style="width:100%;margin:6px 0;padding:10px;background:#0d0b0a;color:#f5eedf;border:1px solid #3a2f27;border-radius:8px;font:600 18px system-ui;letter-spacing:.25em;text-transform:uppercase"><button id="tvg" style="width:100%;padding:9px;background:#caa055;color:#0d0b0a;border:0;border-radius:8px;font:600 14px system-ui">Conectar</button>'
  +(sala?'<button id="tvd" style="width:100%;padding:8px;margin-top:8px;background:none;color:#b9ad9d;border:1px solid #3a2f27;border-radius:8px;font:13px system-ui">Desconectar</button>':'')
- +'<div id="tvm" style="margin-top:8px;font-size:12px;color:#b9ad9d"></div><div style="margin-top:6px;font-size:11px;color:#6f6558">conexión tele v10</div>';
+ +'<div id="tvm" style="margin-top:8px;font-size:12px;color:#b9ad9d"></div><div style="margin-top:6px;font-size:11px;color:#6f6558">conexión tele v11</div>';
  function msg(m){box.querySelector("#tvm").textContent=m}
  box.querySelector("#tvc").onclick=function(){var i=box.querySelector("#tvu");function ok(){msg("Dirección copiada ✓")}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(TVURL).then(ok,function(){i.select();try{document.execCommand("copy");ok()}catch(e){msg("Mantené apretada la dirección y copiala")}});

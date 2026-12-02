@@ -5,11 +5,14 @@ window.WARHOLA_ESCENAS={
   orange:{inicio:[],a1:[],a2:[],a3:[],a4:[],a5:[],a6:[],todas:[]}
 };
 
-/* Avatar guía (videos de Flow, horizontales 16:9). Guardalos en la carpeta avatar/ y escribí acá el nombre de cada archivo.
-   acierto e impulso pueden ser una lista: la tele elige una distinta cada vez. Nombre vacío = ese momento solo con texto.
+/* Avatar guía (videos de Flow, 16:9, con voz). Archivos en la carpeta avatar/.
+   inicio: al empezar la edición (después de la respiración). a1: al llegar a la Nariz (clip "respira").
+   disfrute: cuando el trago con tónica queda preparado. cierre: al generar el sello.
+   Swan y Vodka (cata de 7 pasos): s_pres, s_nariz y s_cierre usan los mismos clips.
+   acierto e impulso todavía no tienen video: se muestran solo con texto. Nombre vacío o lista vacía = solo texto.
    También se puede pisar por edición: orange:{a1:"naranja-nariz.mp4"} */
-window.WARHOLA_AVATAR={base:"avatar/",respira:"",inicio:"",a1:"",a2:"",a3:"",a4:"",a5:"",a6:"",a7:"",
-  acierto:["acierto_01.mp4","acierto_02.mp4","acierto_03.mp4"],impulso:["impulso_01.mp4","impulso_02.mp4","impulso_03.mp4"]};
+window.WARHOLA_AVATAR={base:"avatar/",respira:"",inicio:"inicio.mp4",a1:"respira.mp4",a2:"",a3:"",a4:"",a5:"",a6:"",a7:"",
+  disfrute:"disfrute.mp4",cierre:"cierre.mp4",s_pres:"inicio.mp4",s_nariz:"respira.mp4",s_cierre:"cierre.mp4",acierto:[],impulso:[]};
 
 /* Sonido. La tele ya trae sonidos propios (notas, acordes, cambio de acto, cuenta regresiva, respiración).
    Si querés música de ambiente, subí un mp3 liviano a la carpeta audio/ y escribilo acá. vol va de 0 a 1. */
