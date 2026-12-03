@@ -6,13 +6,13 @@ window.WARHOLA_ESCENAS={
 };
 
 /* Avatar guía (videos de Flow, 16:9, con voz). Archivos en la carpeta avatar/.
-   inicio: al empezar la edición (después de la respiración). a1: al llegar a la Nariz (clip "respira").
+   inicio: video de presentación de Warhola (intro + saludo de Charlie). Suena una sola vez, apenas se conecta el celular, y se puede saltear con un toque. a1: al llegar a la Nariz (clip "respira").
    disfrute: cuando el trago con tónica queda preparado. cierre: al generar el sello.
    Swan y Vodka (cata de 7 pasos): s_pres, s_nariz y s_cierre usan los mismos clips.
    acierto e impulso todavía no tienen video: se muestran solo con texto. Nombre vacío o lista vacía = solo texto.
    También se puede pisar por edición: orange:{a1:"naranja-nariz.mp4"} */
-window.WARHOLA_AVATAR={base:"avatar/",respira:"",inicio:"inicio.mp4",a1:"respira.mp4",a2:"",a3:"",a4:"",a5:"",a6:"",a7:"",
-  disfrute:"disfrute.mp4",cierre:"cierre.mp4",s_pres:"inicio.mp4",s_nariz:"respira.mp4",s_cierre:"cierre.mp4",acierto:[],impulso:[]};
+window.WARHOLA_AVATAR={base:"avatar/",respira:"",inicio:"presentacion.mp4",a1:"respira.mp4",a2:"",a3:"",a4:"",a5:"",a6:"",a7:"",
+  disfrute:"disfrute.mp4",cierre:"cierre.mp4",s_pres:"presentacion.mp4",s_nariz:"respira.mp4",s_cierre:"cierre.mp4",acierto:[],impulso:[]};
 
 /* Sonido. La tele ya trae sonidos propios (notas, acordes, cambio de acto, cuenta regresiva, respiración).
    Si querés música de ambiente, subí un mp3 liviano a la carpeta audio/ y escribilo acá. vol va de 0 a 1. */
