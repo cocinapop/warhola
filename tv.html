@@ -47,7 +47,7 @@ h1{font-weight:400;font-size:8vmin;line-height:1.05}h2{font-weight:400;font-styl
 #skp{position:fixed;right:18px;bottom:18px;z-index:8;display:none;font:3vmin system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1vmin 2vmin;border-radius:99px}
 #fs{position:fixed;right:10px;bottom:10px;opacity:.15;cursor:pointer;font:14px system-ui;background:none;border:1px solid #888;color:#fff;padding:6px 10px}
 </style></head><body>
-<div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="rdr"></div><div id="sndh">TV v14 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><div id="tap">🔊 Tocá la pantalla o apretá OK para activar el sonido y escuchar a Charlie</div><div id="dg"></div><div id="skp">Tocá o apretá OK para saltear</div><div id="start"><h1>WARHOLA</h1><button id="stbtn" onclick="unlock()">▶ Tocá o apretá OK para empezar</button><p>Este paso activa el sonido de Charlie</p></div><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
+<div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="rdr"></div><div id="sndh">TV v15 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><div id="tap">🔊 Tocá la pantalla o apretá OK para activar el sonido y escuchar a Charlie</div><div id="dg"></div><div id="skp">Tocá o apretá OK para saltear</div><div id="start"><h1>WARHOLA</h1><button id="stbtn" onclick="unlock()">▶ Tocá o apretá OK para empezar</button><p>Este paso activa el sonido de Charlie</p></div><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
 <script src="tienda.js" onerror="void 0"></script>
 <script src="ediciones/indice.js"></script>
 <script src="tv-escenas.js?v=11" onerror="void 0"></script>
@@ -77,7 +77,7 @@ function tone(f,t,d,v,ty,at){var c=snd&&!clipOn&&au();if(!c)return;var o=c.creat
 var SFX={nota:function(){tone(660,0,.4,.12);tone(990,.08,.5,.08)},acorde:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.11,1.3,.12,"triangle")})},acto:function(){tone(220,0,.9,.1,"sine",.3);tone(330,.12,1,.07,"sine",.3)},tic:function(){tone(880,0,.12,.07)},ya:function(){tone(523,0,.9,.13);tone(784,.12,1.1,.1)},inh:function(){tone(196,0,3,.08,"sine",2.2)},exh:function(){tone(147,0,3,.07,"sine",.3)}};
 function duck(on){if(MU)MU.volume=on?.06:((window.WARHOLA_AUDIO||{}).vol||.25)}
 function unlock(){if(clipOn&&clipSkip&&Date.now()-clipT>1500){document.getElementById("av").pause();endClip();return}var st=document.getElementById("start");if(st)st.style.display="none";
- if(!snd){snd=1;au();var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v14 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
+ if(!snd){snd=1;au();var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v15 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
  var tp=document.getElementById("tap");if(tp)tp.style.display="none";
  if(pendClip){var p=pendClip;pendClip=null;avPlay(p.k,p.E,p.opt)}}
 ["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,unlock)});
@@ -112,7 +112,7 @@ function diag(m){var d=document.getElementById("dg");d.textContent="⚠ "+m;d.st
 function cancelIntro(){ig++;document.getElementById("itr").className="";document.getElementById("br").style.display="none"}
 function avPlay(k,E,opt){var f=(AVC[E&&E.id]||{})[k]||AVC[k];if(f&&f.constructor===Array){var o=f.filter(function(x){return x!==lastPick[k]});f=o.length?o[Math.floor(Math.random()*o.length)]:f[0]}
  if(!f)return;if((k=="acierto"||k=="impulso")&&Date.now()-lastAv<20000)return;
- if(clipOn){if(curExcl)return;if(opt&&opt.full)qClip={k:k,E:E,opt:opt};return}
+ if(clipOn){if(opt&&opt.force){document.getElementById("av").pause();qClip=null;endClip()}else{if(curExcl)return;if(opt&&opt.full)qClip={k:k,E:E,opt:opt};return}}
  lastPick[k]=f;lastAv=Date.now();var a=document.getElementById("av"),full=!!(opt&&opt.full);if(full)cancelIntro();
  duck(1);a.pause();a.src=(AVC.base||"avatar/")+f;a.muted=false;a.className=full?"full":"";a.style.display="block";clipOn=1;curExcl=!!(opt&&opt.excl);clipSkip=!!(opt&&opt.skip);clipT=Date.now();document.getElementById("skp").style.display=clipSkip?"block":"none";
  a.onended=endClip;a.onerror=function(){diag("No se pudo cargar "+a.getAttribute("src")+" (¿está subido a GitHub?)");endClip()};
@@ -159,7 +159,7 @@ function ov(E,d,a){var o=document.getElementById("ov");if(!o)return;ac(E);var L=
  if(ns.length&&(L||(a!=6&&a!=3)))h+='<div class="chs">'+ns.map(chip).join("")+'</div>';o.innerHTML=h+'</div>'}
 function cata(e){var d=e.datos||{},E=ED[e.edicion];if(!E)return;var a=+d.a||0,k=E.id+"|"+a;lastE=e;lastAct=Date.now();
  PN={};if(d.pn)Object.keys(d.pn).forEach(function(i){PN[i]={id:i,l:d.pn[i].l,foto:d.pn[i].f,a:""}});
- lastC=track(E,d);var ne=newEd;newEd=0;var sv=d.sv?1:0,sl=d.sl?1:0;
+ lastC=track(E,d);var ne=newEd;newEd=0;var sv=d.tn?1:0,sl=d.sl?1:0;
  if(ne){pSv=sv;pSl=sl}else{
   if(sv&&!pSv)say("<b>Y ahora sí…</b> llegó el momento de disfrutarlo. ¡Salud!",9000,"disfrute");
   if(sl&&!pSl)say("<b>Gracias por compartir esta experiencia.</b> ¡Nos vemos en la próxima!",9000,"cierre");
@@ -175,9 +175,10 @@ function cata(e){var d=e.datos||{},E=ED[e.edicion];if(!E)return;var a=+d.a||0,k=
   put('<div id="stage">'+list(E,a).map(media).join("")+'</div><div id="ov"></div>',function(){startShow();ov(E,d,a)})}else ov(E,d,a);
  radar(E,d,a);
  if(avFlag){var big=avFlag=="disfrute"||avFlag=="cierre";avPlay(avFlag,E,big?{full:1}:null);avFlag=""}}
-function show(e){cur=e.modo;clearInterval(car);if(e.modo!="cata"){stageKey="";clearInterval(sh);played={};EDC="";pSv=0;pSl=0;baseSig=null;welcomed=0;var rr0=document.getElementById("rdr");if(rr0)rr0.className="";radE="";var av=document.getElementById("av");av.pause();av.style.display="none"}
+function show(e){if(e.modo=="video"){if((e.datos||{}).accion=="stop"){if(clipOn){document.getElementById("av").pause();endClip()}}else avPlay("cine",lastE?ED[lastE.edicion]:null,{full:1,excl:1,skip:1,force:1});return}
+cur=e.modo;clearInterval(car);if(e.modo!="cata"){stageKey="";clearInterval(sh);played={};EDC="";pSv=0;pSl=0;baseSig=null;welcomed=0;var rr0=document.getElementById("rdr");if(rr0)rr0.className="";radE="";var av=document.getElementById("av");av.pause();av.style.display="none"}
  if(e.modo=="cata")cata(e);else if(e.modo=="edicion")edicion(e.edicion);else if(e.modo=="botanico")botanico(e.botanico);
  else if(e.modo=="carrusel"){var ks=Object.keys(ED).filter(function(k){return k[0]!="_"}),i=0;edicion(ks[0]);car=setInterval(function(){i=(i+1)%ks.length;edicion(ks[i])},9000)}else portada()}
-var VER="14";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
+var VER="15";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
 W.eds(function(e){ED=e;W.bots(function(a){a.forEach(function(b){BOT[b.id]=b});portada();Promise.resolve(W.send(SALA,{modo:"portada"})).catch(function(){}).then(function(){W.listen(SALA,show)})})});
 </script></body></html>
