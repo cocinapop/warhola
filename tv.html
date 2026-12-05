@@ -45,13 +45,16 @@ h1{font-weight:400;font-size:8vmin;line-height:1.05}h2{font-weight:400;font-styl
 #tap{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;text-align:center;padding:8vmin;font:5vmin Georgia,serif;color:#f5eedf;cursor:pointer}
 #dg{position:fixed;left:10px;bottom:34px;z-index:16;display:none;background:rgba(150,40,20,.9);color:#fff;font:14px system-ui,sans-serif;padding:8px 12px;border-radius:8px;max-width:80vw}
 #skp{position:fixed;right:18px;bottom:18px;z-index:8;display:none;font:3vmin system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1vmin 2vmin;border-radius:99px}
+#pf{position:fixed;left:6vmin;right:6vmin;top:7vmin;z-index:6;background:rgba(10,8,7,.86);border:1px solid var(--ac);border-radius:2vmin;padding:4vmin;opacity:0;pointer-events:none;transition:opacity 1s;max-height:80vh;overflow:hidden}#pf.on{opacity:1}
+#pf h2{font-size:5vmin;font-style:normal;color:var(--ac);margin:0 0 2vmin}#pf p{font:3.3vmin/1.45 Georgia,serif;margin-top:1.6vmin;opacity:1}#pf .rc{display:flex;align-items:center;gap:3vmin;margin-top:3vmin;border-top:1px solid rgba(255,255,255,.2);padding-top:3vmin}#pf .rc img{height:16vmin;border-radius:1.5vmin;object-fit:cover}#pf .rc b{font:4.4vmin Georgia,serif;color:var(--ac)}
 #fs{position:fixed;right:10px;bottom:10px;opacity:.15;cursor:pointer;font:14px system-ui;background:none;border:1px solid #888;color:#fff;padding:6px 10px}
 </style></head><body>
-<div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="rdr"></div><div id="sndh">TV v15 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><div id="tap">🔊 Tocá la pantalla o apretá OK para activar el sonido y escuchar a Charlie</div><div id="dg"></div><div id="skp">Tocá o apretá OK para saltear</div><div id="start"><h1>WARHOLA</h1><button id="stbtn" onclick="unlock()">▶ Tocá o apretá OK para empezar</button><p>Este paso activa el sonido de Charlie</p></div><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
+<div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="pf"></div><div id="rdr"></div><div id="sndh">TV v16 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><div id="tap">🔊 Tocá la pantalla o apretá OK para activar el sonido y escuchar a Charlie</div><div id="dg"></div><div id="skp">Tocá o apretá OK para saltear</div><div id="start"><h1>WARHOLA</h1><button id="stbtn" onclick="unlock()">▶ Tocá o apretá OK para empezar</button><p>Este paso activa el sonido de Charlie</p></div><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
 <script src="tienda.js" onerror="void 0"></script>
 <script src="ediciones/indice.js"></script>
-<script src="tv-escenas.js?v=11" onerror="void 0"></script>
-<script src="tv-comun.js?v=11"></script>
+<script src="tv-escenas.js?v=16" onerror="void 0"></script>
+<script src="perfil.js?v=16"></script>
+<script src="tv-comun.js?v=16"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 var W=WARHOLA_TV,SALA=W.sala(true),V=document.getElementById("v"),ED={},BOT={},car=null,sh=null,cur="portada",stageKey="";
@@ -77,7 +80,7 @@ function tone(f,t,d,v,ty,at){var c=snd&&!clipOn&&au();if(!c)return;var o=c.creat
 var SFX={nota:function(){tone(660,0,.4,.12);tone(990,.08,.5,.08)},acorde:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.11,1.3,.12,"triangle")})},acto:function(){tone(220,0,.9,.1,"sine",.3);tone(330,.12,1,.07,"sine",.3)},tic:function(){tone(880,0,.12,.07)},ya:function(){tone(523,0,.9,.13);tone(784,.12,1.1,.1)},inh:function(){tone(196,0,3,.08,"sine",2.2)},exh:function(){tone(147,0,3,.07,"sine",.3)}};
 function duck(on){if(MU)MU.volume=on?.06:((window.WARHOLA_AUDIO||{}).vol||.25)}
 function unlock(){if(clipOn&&clipSkip&&Date.now()-clipT>1500){document.getElementById("av").pause();endClip();return}var st=document.getElementById("start");if(st)st.style.display="none";
- if(!snd){snd=1;au();var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v15 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
+ if(!snd){snd=1;au();var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v16 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
  var tp=document.getElementById("tap");if(tp)tp.style.display="none";
  if(pendClip){var p=pendClip;pendClip=null;avPlay(p.k,p.E,p.opt)}}
 ["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,unlock)});
@@ -97,6 +100,9 @@ function dropOne(id){delete pend[id];Q=Q.filter(function(x){return x.n.id!==id})
 function momAcorde(E,en,nm){SFX.acorde();popUntil=Date.now()+5200;var A=en?noteOf(E,en[0]):null,B=en?noteOf(E,en[1]):null;moment((A&&B?'<div class="pair">'+foto(A)+'<b>+</b>'+foto(B)+'</div>':"")+'<div class="mt">'+esc(nm)+'</div><div class="ms">¡Acorde descubierto!</div>'+burst(),5200)}
 function actCard(E,a,d){SFX.acto();moment('<div class="ms" style="margin:0 0 2vmin">'+(d.tipo?"Paso "+(a+1)+" de "+(d.ns||7):"Acto "+a+" de 7")+'</div><div class="mt" style="font-size:10vmin;margin:0">'+esc(d.t||ACT[a]||"")+'</div>',2400)}
 function rr(){if(cur=="cata"&&lastE)ov(ED[lastE.edicion],lastE.datos||{},+(lastE.datos||{}).a||0)}
+function hidePerfil(){var p=document.getElementById("pf");if(p)p.className=""}
+function showPerfil(E,d){var P=window.WARHOLA_PERFIL,p=document.getElementById("pf");if(!P||!p)return;var r=P.data(ED,E,{rd:d.rd,n:d.n,b:d.b,rn:d.rn,coll:d.co,ck:d.ck});if(!r)return;
+ p.innerHTML='<h2>Charlie te cuenta tu perfil</h2>'+r.texto.map(function(x){return"<p>"+esc(x)+"</p>"}).join("")+(r.rec?'<div class="rc"><img src="'+esc(W.hero(ED[r.rec.id]))+'" alt=""><div><b>'+esc(r.rec.sub)+'</b><br>'+esc(r.rec.tagline)+'</div></div>':"");p.className="on"}
 function say(m,ms,av,E){msg=m;msgT=Date.now()+ms;setTimeout(function(){if(Date.now()>=msgT)rr()},ms+100);if(av)avFlag=av}
 function track(E,d){var u=uniq(d),co=d.co||[],cur={};u.forEach(function(i){cur[i]=1});
  if(EDC!==E.id){EDC=E.id;newEd=1;seen=cur;msg="";lastCo=co.length;flushQ()}else{
@@ -162,8 +168,9 @@ function cata(e){var d=e.datos||{},E=ED[e.edicion];if(!E)return;var a=+d.a||0,k=
  lastC=track(E,d);var ne=newEd;newEd=0;var sv=d.tn?1:0,sl=d.sl?1:0;
  if(ne){pSv=sv;pSl=sl}else{
   if(sv&&!pSv)say("<b>Y ahora sí…</b> llegó el momento de disfrutarlo. ¡Salud!",9000,"disfrute");
-  if(sl&&!pSl)say("<b>Gracias por compartir esta experiencia.</b> ¡Nos vemos en la próxima!",9000,"cierre");
+  if(sl&&!pSl){say("<b>Gracias por compartir esta experiencia.</b> ¡Nos vemos en la próxima!",9000,"cierre");showPerfil(E,d)}
   pSv=sv;pSl=sl}
+ if(!sl)hidePerfil();
  if(d.tm&&d.tm.at!==tmAt){tmAt=d.tm.at;countdown(d.tm.s)}
  var hasIn=!!((AVC[E.id]||{}).inicio||AVC.inicio),entra=false;
  if(baseSig===null){baseSig=1;if(!welcomed&&hasIn){welcomed=1;entra=true}}
@@ -176,9 +183,9 @@ function cata(e){var d=e.datos||{},E=ED[e.edicion];if(!E)return;var a=+d.a||0,k=
  radar(E,d,a);
  if(avFlag){var big=avFlag=="disfrute"||avFlag=="cierre";avPlay(avFlag,E,big?{full:1}:null);avFlag=""}}
 function show(e){if(e.modo=="video"){if((e.datos||{}).accion=="stop"){if(clipOn){document.getElementById("av").pause();endClip()}}else avPlay("cine",lastE?ED[lastE.edicion]:null,{full:1,excl:1,skip:1,force:1});return}
-cur=e.modo;clearInterval(car);if(e.modo!="cata"){stageKey="";clearInterval(sh);played={};EDC="";pSv=0;pSl=0;baseSig=null;welcomed=0;var rr0=document.getElementById("rdr");if(rr0)rr0.className="";radE="";var av=document.getElementById("av");av.pause();av.style.display="none"}
+cur=e.modo;clearInterval(car);if(e.modo!="cata"){stageKey="";clearInterval(sh);played={};EDC="";pSv=0;pSl=0;baseSig=null;welcomed=0;hidePerfil();var rr0=document.getElementById("rdr");if(rr0)rr0.className="";radE="";var av=document.getElementById("av");av.pause();av.style.display="none"}
  if(e.modo=="cata")cata(e);else if(e.modo=="edicion")edicion(e.edicion);else if(e.modo=="botanico")botanico(e.botanico);
  else if(e.modo=="carrusel"){var ks=Object.keys(ED).filter(function(k){return k[0]!="_"}),i=0;edicion(ks[0]);car=setInterval(function(){i=(i+1)%ks.length;edicion(ks[i])},9000)}else portada()}
-var VER="15";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
+var VER="16";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
 W.eds(function(e){ED=e;W.bots(function(a){a.forEach(function(b){BOT[b.id]=b});portada();Promise.resolve(W.send(SALA,{modo:"portada"})).catch(function(){}).then(function(){W.listen(SALA,show)})})});
 </script></body></html>
