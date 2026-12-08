@@ -1,28 +1,29 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="es"><head>
+<script>window.onerror=function(m,u,l){try{var e=document.getElementById("err");if(e){e.textContent="⚠ "+m+" ("+String(u||"").split("/").pop()+":"+l+")";e.style.display="block"}}catch(x){}};</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WARHOLA · TV</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#0d0b0a;color:#f5eedf;font-family:'Cormorant Garamond',Georgia,serif;overflow:hidden;cursor:none}
-#v{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .6s}:root{--ac:#caa055}
-.fondo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.45)}
+#v{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;transition:opacity .6s}:root{--ac:#caa055}
+.fondo{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center;filter:brightness(.45)}
 .txt{position:relative;text-align:center;padding:6vmin;max-width:90vw}
 h1{font-weight:400;font-size:8vmin;line-height:1.05}h2{font-weight:400;font-style:italic;font-size:3.6vmin;color:var(--ac);margin-top:1.5vmin}p{font-family:system-ui,sans-serif;font-size:2.6vmin;line-height:1.5;margin-top:2vmin;opacity:.9}
 .bot{position:relative;width:48vmin;height:48vmin;object-fit:contain;margin-bottom:3vmin}
 #qr{background:#fff;padding:2vmin;margin:4vmin auto 2vmin;width:max-content}.cod{font-family:system-ui,sans-serif;font-size:3vmin;letter-spacing:.3em;color:var(--ac)}
-#stage{position:absolute;inset:0}.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;overflow:hidden}.sl.on{opacity:1}
-.sl>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6);animation:kb 14s ease-in-out infinite alternate}
+#stage{position:absolute;top:0;right:0;bottom:0;left:0}.sl{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity 1.4s;overflow:hidden}.sl.on{opacity:1}
+.sl>*{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6);animation:kb 14s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
-#ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:5vmin;background:linear-gradient(transparent 45%,rgba(0,0,0,.8))}
+#ov{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:space-between;padding:5vmin;background:linear-gradient(transparent 45%,rgba(0,0,0,.8))}
 .dots{display:flex;gap:1.2vmin}.dots i{width:1.6vmin;height:1.6vmin;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.on{background:var(--ac);transform:scale(1.4)}
 .chs{display:flex;gap:2vmin;flex-wrap:wrap;margin-top:3vmin}.ch{display:flex;align-items:center;gap:1.4vmin;background:rgba(0,0,0,.6);border:1px solid var(--ac);border-radius:99px;padding:1vmin 3vmin 1vmin 1vmin;font:3vmin Georgia,serif}
 .ch img{width:8vmin;height:8vmin;border-radius:50%;object-fit:cover}.ch.new{animation:pop .7s}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .say{font:italic 3.4vmin Georgia,serif;max-width:85%;margin-top:3vmin;border-left:.6vmin solid var(--ac);padding-left:2vmin;line-height:1.35}.bar{height:1vmin;background:rgba(255,255,255,.2);border-radius:9px;margin-top:2vmin;width:50vmin;max-width:80%}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width 1s}.cnt{font:2.6vmin system-ui,sans-serif;opacity:.85;margin-top:1.2vmin}
 .py div{font:2.8vmin system-ui,sans-serif;margin-top:1vmin}.py b{color:var(--ac);font-weight:500;margin-right:1vmin}
-#av{position:fixed;right:3vmin;bottom:3vmin;width:34vw;aspect-ratio:16/9;object-fit:cover;border-radius:2vmin;border:.4vmin solid var(--ac);display:none;z-index:3;background:#000}
-#br{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,11,10,.85);z-index:5}.orb{width:30vmin;height:30vmin;border-radius:50%;border:.6vmin solid var(--ac);transition:transform 3s ease-in-out}#br.in .orb{transform:scale(1.7)}.brt{font:5vmin Georgia,serif;margin-top:12vmin;color:var(--ac)}
-@media (orientation:portrait){#av{width:90vw;right:5vw}}
+#av{position:fixed;right:3vmin;bottom:3vmin;width:34vw;height:19.2vw;aspect-ratio:16/9;object-fit:cover;border-radius:2vmin;border:.4vmin solid var(--ac);display:none;z-index:3;background:#000}
+#br{position:fixed;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,11,10,.85);z-index:5}.orb{width:30vmin;height:30vmin;border-radius:50%;border:.6vmin solid var(--ac);transition:transform 3s ease-in-out}#br.in .orb{transform:scale(1.7)}.brt{font:5vmin Georgia,serif;margin-top:12vmin;color:var(--ac)}
+@media (orientation:portrait){#av{width:90vw;height:50.6vw;right:5vw}}
 #cd{position:fixed;left:0;right:0;top:14vmin;text-align:center;font:16vmin Georgia,serif;color:var(--ac);display:none;z-index:4;text-shadow:0 0 3vmin #000}
 #snd{font:3vmin system-ui,sans-serif;margin-top:3vmin;padding:1.4vmin 3vmin;background:none;color:var(--ac);border:1px solid var(--ac);border-radius:99px;cursor:pointer}
-#pop{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;z-index:4;transition:opacity .5s;background:radial-gradient(rgba(0,0,0,.15),rgba(0,0,0,.7))}#pop.on{opacity:1}
+#pop{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;z-index:4;transition:opacity .5s;background:radial-gradient(rgba(0,0,0,.15),rgba(0,0,0,.7))}#pop.on{opacity:1}
 .mi{width:34vmin;height:34vmin;border-radius:50%;object-fit:cover;border:.6vmin solid var(--ac);box-shadow:0 0 6vmin var(--ac);animation:zoom .9s cubic-bezier(.2,1.4,.4,1)}
 @keyframes zoom{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 .mt{font:7vmin Georgia,serif;margin-top:3vmin;text-align:center;max-width:90vw;animation:rise .8s .2s both}.ms{font:italic 3.2vmin Georgia,serif;color:var(--ac);margin-top:1.5vmin;text-align:center;max-width:80vw;animation:rise .8s .45s both}
@@ -30,33 +31,34 @@ h1{font-weight:400;font-size:8vmin;line-height:1.05}h2{font-weight:400;font-styl
 .pair{display:flex;align-items:center;gap:5vmin}.pair .mi:first-child{animation:fromL 1.1s cubic-bezier(.2,1,.3,1)}.pair .mi:last-child{animation:fromR 1.1s cubic-bezier(.2,1,.3,1)}.pair b{font:10vmin Georgia,serif;color:var(--ac);animation:zoom 1.2s}
 @keyframes fromL{from{transform:translateX(-60vmin);opacity:0}to{transform:none;opacity:1}}@keyframes fromR{from{transform:translateX(60vmin);opacity:0}to{transform:none;opacity:1}}
 .pt{position:absolute;left:50%;top:50%;width:1.6vmin;height:1.6vmin;border-radius:50%;background:var(--ac);animation:fly 1.8s ease-out forwards}@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
-.sl .bg{position:absolute;inset:-5%;width:110%;height:110%;background-size:cover;background-position:center;filter:blur(3vmin) brightness(.4);animation:none}.sl>img.ct{object-fit:contain}
+.sl .bg{position:absolute;top:-5%;right:-5%;bottom:-5%;left:-5%;width:110%;height:110%;background-size:cover;background-position:center;filter:blur(3vmin) brightness(.4);animation:none}.sl>img.ct{object-fit:contain}
 #sndh{position:fixed;left:10px;bottom:10px;font:13px system-ui,sans-serif;color:#fff;opacity:.5;z-index:6;transition:opacity 1s}
 .ri{position:absolute;left:0;top:0;width:15vmin;margin:-7.5vmin 0 0 -7.5vmin;text-align:center;transform:translate(var(--x,0),var(--y,0));transition:transform .9s cubic-bezier(.2,1,.3,1),opacity .6s}.ri.nw{opacity:0;transform:translate(0,0) scale(2.6)}
 .ri img{width:12vmin;height:12vmin;border-radius:50%;object-fit:cover;border:.4vmin solid var(--ac);box-shadow:0 0 3vmin rgba(0,0,0,.7)}.ri span{display:block;font:2.4vmin Georgia,serif;margin-top:.6vmin;text-shadow:0 0 1vmin #000}
 #ring{position:fixed;left:50%;top:46%;width:0;height:0;z-index:3;pointer-events:none}#ring.drop{transform:translateY(52vmin) scale(.3);opacity:0;transition:transform 1.3s cubic-bezier(.6,0,.9,.5),opacity 1.3s}
-#itr{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0b0a;opacity:0;pointer-events:none;transition:opacity .8s}#itr.on{opacity:1}#itr>.bg{position:absolute;inset:-5%;background-size:cover;background-position:center;filter:blur(2.5vmin) brightness(.35)}#itr .bt{position:relative;height:52vmin;max-width:80vw;object-fit:contain;animation:zoom 1.2s}#itr h1,#itr h2{position:relative;text-align:center}#itr h1{margin-top:3vmin}
+#itr{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0b0a;opacity:0;pointer-events:none;transition:opacity .8s}#itr.on{opacity:1}#itr>.bg{position:absolute;top:-5%;right:-5%;bottom:-5%;left:-5%;background-size:cover;background-position:center;filter:blur(2.5vmin) brightness(.35)}#itr .bt{position:relative;height:52vmin;max-width:80vw;object-fit:contain;animation:zoom 1.2s}#itr h1,#itr h2{position:relative;text-align:center}#itr h1{margin-top:3vmin}
 #rdr{position:fixed;left:50%;top:5vmin;transform:translateX(-50%);width:min(84vw,88vmin);z-index:2;pointer-events:none;opacity:0;transition:opacity .8s}#rdr.on{opacity:1}#rdr svg{width:100%;display:block}
 .rg{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1}.rp{fill:var(--ac);fill-opacity:.32;stroke:var(--ac);stroke-width:3}.rv{fill:var(--ac);stroke:#fff;stroke-width:1.5}.rt{fill:#f5eedf;font:17px Georgia,serif}.rt.hi{fill:var(--ac);font-size:23px;font-weight:700}
 #rdn{text-align:center;font:3.4vmin Georgia,serif;color:#f5eedf;margin-top:1vmin;background:rgba(0,0,0,.55);padding:1vmin 2vmin;border-radius:2vmin}
-#av.full{inset:0;right:0;bottom:0;width:100vw!important;height:100vh;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;z-index:7;background:#000}
-#start{position:fixed;inset:0;z-index:20;background:#0d0b0a;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}#start h1{font-size:10vmin;letter-spacing:.2em}
+#av.full{top:0;right:0;bottom:0;left:0;right:0;bottom:0;width:100vw!important;height:100vh;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;z-index:7;background:#000}
+#start{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:#0d0b0a;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}#start h1{font-size:10vmin;letter-spacing:.2em}
 #stbtn{font:600 4vmin system-ui,sans-serif;margin-top:6vmin;padding:2.2vmin 5vmin;background:var(--ac);color:#0d0b0a;border:0;border-radius:99px;cursor:pointer}#start p{font:2.8vmin system-ui,sans-serif;margin-top:3vmin;opacity:.7}
-#tap{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;text-align:center;padding:8vmin;font:5vmin Georgia,serif;color:#f5eedf;cursor:pointer}
+#tap{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;text-align:center;padding:8vmin;font:5vmin Georgia,serif;color:#f5eedf;cursor:pointer}
 #dg{position:fixed;left:10px;bottom:34px;z-index:16;display:none;background:rgba(150,40,20,.9);color:#fff;font:14px system-ui,sans-serif;padding:8px 12px;border-radius:8px;max-width:80vw}
 #skp{position:fixed;right:18px;bottom:18px;z-index:8;display:none;font:3vmin system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1vmin 2vmin;border-radius:99px}
 #pf{position:fixed;left:6vmin;right:6vmin;top:7vmin;z-index:6;background:rgba(10,8,7,.86);border:1px solid var(--ac);border-radius:2vmin;padding:4vmin;opacity:0;pointer-events:none;transition:opacity 1s;max-height:80vh;overflow:hidden}#pf.on{opacity:1}
 .an{opacity:0;animation:pfi .6s forwards}.a2{animation-delay:1.1s}.a3{animation-delay:2.2s}@keyframes pfi{to{opacity:1}}
 #pf h2{font-size:5vmin;font-style:normal;color:var(--ac);margin:0 0 2vmin}#pf p{font:3.3vmin/1.45 Georgia,serif;margin-top:1.6vmin;opacity:1}#pf .rc{display:flex;align-items:center;gap:3vmin;margin-top:3vmin;border-top:1px solid rgba(255,255,255,.2);padding-top:3vmin}#pf .rc img{height:16vmin;border-radius:1.5vmin;object-fit:cover}#pf .rc b{font:4.4vmin Georgia,serif;color:var(--ac)}
+#err{position:fixed;left:0;right:0;top:0;z-index:30;display:none;background:rgba(150,40,20,.95);color:#fff;font:16px system-ui,sans-serif;padding:8px 14px}
 #fs{position:fixed;right:10px;bottom:10px;opacity:.15;cursor:pointer;font:14px system-ui;background:none;border:1px solid #888;color:#fff;padding:6px 10px}
 </style></head><body>
-<div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="pf"></div><div id="rdr"></div><div id="sndh">TV v18 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><div id="tap">🔊 Tocá la pantalla o apretá OK para activar el sonido y escuchar a Charlie</div><div id="dg"></div><div id="skp">Tocá o apretá OK para saltear</div><div id="start"><h1>WARHOLA</h1><button id="stbtn" onclick="unlock()">▶ Tocá o apretá OK para empezar</button><p>Este paso activa el sonido de Charlie</p></div><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
+<div id="err"></div><div id="v"></div><div id="itr"></div><div id="br"><div class="orb"></div><div class="brt"></div></div><div id="cd"></div><div id="pop"></div><div id="ring"></div><div id="pf"></div><div id="rdr"></div><div id="sndh">TV v19 · 🔇 Hacé clic o apretá una tecla para activar el sonido</div><video id="av" playsinline></video><div id="tap">🔊 Tocá la pantalla o apretá OK para activar el sonido y escuchar a Charlie</div><div id="dg"></div><div id="skp">Tocá o apretá OK para saltear</div><div id="start"><h1>WARHOLA</h1><button id="stbtn" autofocus onclick="unlock()">▶ Tocá o apretá OK para empezar</button><p>Este paso activa el sonido de Charlie · Con el control remoto, apretá OK</p></div><button id="fs" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">Pantalla completa</button>
 <script src="tienda.js" onerror="void 0"></script>
 <script src="ediciones/indice.js"></script>
-<script src="tv-escenas.js?v=18" onerror="void 0"></script>
-<script src="perfil.js?v=18"></script>
-<script src="devolucion.js?v=18"></script>
-<script src="tv-comun.js?v=18"></script>
+<script src="tv-escenas.js?v=19" onerror="void 0"></script>
+<script src="perfil.js?v=19"></script>
+<script src="devolucion.js?v=19"></script>
+<script src="tv-comun.js?v=19"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 var W=WARHOLA_TV,SALA=W.sala(true),V=document.getElementById("v"),ED={},BOT={},car=null,sh=null,cur="portada",stageKey="";
@@ -83,7 +85,7 @@ var SFX={nota:function(){tone(660,0,.4,.12);tone(990,.08,.5,.08)},acorde:functio
 function duck(on){if(MU)MU.volume=on?.06:((window.WARHOLA_AUDIO||{}).vol||.25)}
 function unlock(){if(clipOn&&clipSkip&&Date.now()-clipT>1500){document.getElementById("av").pause();endClip();return}
  if(dvH&&dvH.on&&Date.now()-dvH.t0>1200&&Date.now()-(dvH.ta||0)>700){dvH.ta=Date.now();dvH.next();return}var st=document.getElementById("start");if(st)st.style.display="none";
- if(!snd){snd=1;au();var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v18 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
+ if(!snd){snd=1;au();var hh=document.getElementById("sndh");if(hh){hh.textContent="TV v19 · 🔊 Sonido activado ("+(AC?AC.state:"sin audio")+")";setTimeout(function(){hh.style.opacity=.15},3500)}SFX.ya();var M=window.WARHOLA_AUDIO||{};if(M.musica&&!MU){MU=new Audio(M.musica);MU.loop=true;MU.volume=M.vol||.25;MU.play().catch(function(){})}}
  var tp=document.getElementById("tap");if(tp)tp.style.display="none";
  if(pendClip){var p=pendClip;pendClip=null;avPlay(p.k,p.E,p.opt)}}
 ["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,unlock)});
@@ -200,6 +202,7 @@ function show(e){if(e.modo=="video"){if((e.datos||{}).accion=="stop"){if(clipOn)
 cur=e.modo;clearInterval(car);if(e.modo!="cata"){stageKey="";clearInterval(sh);played={};EDC="";pSv=0;pSl=0;baseSig=null;welcomed=0;leeMem={};hidePerfil();var rr0=document.getElementById("rdr");if(rr0)rr0.className="";radE="";var av=document.getElementById("av");av.pause();av.style.display="none"}
  if(e.modo=="cata")cata(e);else if(e.modo=="edicion")edicion(e.edicion);else if(e.modo=="botanico")botanico(e.botanico);
  else if(e.modo=="carrusel"){var ks=Object.keys(ED).filter(function(k){return k[0]!="_"}),i=0;edicion(ks[0]);car=setInterval(function(){i=(i+1)%ks.length;edicion(ks[i])},9000)}else portada()}
-var VER="18";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
+var VER="19";setInterval(function(){fetch("tv-version.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():VER}).then(function(t){t=String(t).trim();if(t&&t!==VER&&sessionStorage.getItem("wtv")!==t){sessionStorage.setItem("wtv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}}).catch(function(){})},60000);
+setTimeout(function(){var b=document.getElementById("stbtn");if(b&&b.focus)b.focus()},400);
 W.eds(function(e){ED=e;W.bots(function(a){a.forEach(function(b){BOT[b.id]=b});portada();Promise.resolve(W.send(SALA,{modo:"portada"})).catch(function(){}).then(function(){W.listen(SALA,show)})})});
 </script></body></html>

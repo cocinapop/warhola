@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WARHOLA · Diagnóstico</title>
+<style>html,body{margin:0;background:#0d0b0a;color:#f5eedf;font-family:Arial,sans-serif}body{padding:3vw}h1{font-size:4.5vw;margin:0 0 1vw}.u{font-size:2vw;color:#caa055;word-break:break-all;margin-bottom:2vw}.l{font-size:3vw;margin:.7vw 0}.ok{color:#7be08a}.no{color:#ff7b6b;font-weight:bold}.f{font-size:2.2vw;margin-top:2vw;opacity:.8}</style></head>
+<body><h1>Diagnóstico de esta pantalla</h1><div class="u" id="ua"></div><div id="r"></div>
+<div class="f" id="f">Mandale a Claude una foto o lo que dice cada línea (✔ funciona / ✖ no funciona).</div>
+<script>
+(function(){
+var ua=navigator.userAgent||"";document.getElementById("ua").textContent=ua+"  ·  "+window.innerWidth+"x"+window.innerHeight;
+function sup(p,v){try{return !!(window.CSS&&CSS.supports&&CSS.supports(p,v))}catch(e){return false}}
+var v=document.createElement("video"),a=window.AudioContext||window.webkitAudioContext;
+function ls(){try{localStorage.setItem("t","1");localStorage.removeItem("t");return true}catch(e){return false}}
+var T=[
+["Abre esta página (JavaScript)",true],
+["Diseño moderno (inset)",sup("inset","0")],
+["Proporción de video (aspect-ratio)",sup("aspect-ratio","16/9")],
+["Separación en columnas (gap)",sup("gap","1px")],
+["Función min() en CSS",sup("width","min(10px,5vw)")],
+["Pedir datos a internet (fetch)",typeof fetch==="function"],
+["Promesas (Promise)",typeof Promise==="function"],
+["Código QR necesita Canvas",!!document.createElement("canvas").getContext],
+["Audio (AudioContext)",!!a],
+["Video H.264 (mp4)",!!(v.canPlayType&&v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'))],
+["Guardar datos (localStorage)",ls()],
+["Mensajes entre pestañas (BroadcastChannel)",typeof BroadcastChannel==="function"]
+];
+var h="";for(var i=0;i<T.length;i++)h+='<div class="l '+(T[i][1]?"ok":"no")+'">'+(T[i][1]?"✔ ":"✖ ")+T[i][0]+"</div>";
+document.getElementById("r").innerHTML=h;
+var malos=T.filter(function(t){return !t[1]}).length;
+document.getElementById("f").textContent=malos?("Hay "+malos+" cosa(s) que este navegador no soporta. Mandale a Claude lo que dice arriba."):"Este navegador soporta todo lo necesario. Si igual no abre la tele, avisale a Claude qué ves.";
+})();
+</script></body></html>
