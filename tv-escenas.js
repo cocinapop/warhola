@@ -12,7 +12,7 @@ window.WARHOLA_ESCENAS={
    acierto e impulso todavía no tienen video: se muestran solo con texto. Nombre vacío o lista vacía = solo texto.
    También se puede pisar por edición: orange:{a1:"naranja-nariz.mp4"} */
 window.WARHOLA_AVATAR={base:"avatar/",respira:"",inicio:"presentacion.mp4",a1:"respira.mp4",a2:"",a3:"",a4:"",a5:"",a6:"",a7:"",
-  cine:"cine.mp4","rec_bloody":"","rec_coke":"","rec_hop":"","rec_orange":"","rec_play":"","rec_pure-soap":"","rec_rose-cucumber-almond":"","rec_superstar":"","rec_teddy":"","rec_velvet":"",disfrute:"disfrute.mp4",cierre:"cierre.mp4",s_pres:"presentacion.mp4",s_nariz:"respira.mp4",s_cierre:"cierre.mp4",acierto:[],impulso:[]};
+  cine:"cine.mp4","rec_bloody":"","rec_coke":"","rec_hop":"","rec_orange":"","rec_play":"","rec_pure-soap":"","rec_rose-cucumber-almond":"","rec_superstar":"","rec_teddy":"","rec_velvet":"",disfrute:"disfrute.mp4",cierre:"cierre.mp4",s_pres:"presentacion.mp4",s_nariz:"respira.mp4",s_cierre:"cierre.mp4",acierto:[],impulso:[],g_inicio:"respira.mp4",g_final:"disfrute.mp4",g_trampa:"",g_lider:"",g_acorde:"",g_brindis:"",r_carta:"",r_fin:""};
 
 /* Sonido. La tele ya trae sonidos propios (notas, acordes, cambio de acto, cuenta regresiva, respiración).
    Si querés música de ambiente, subí un mp3 liviano a la carpeta audio/ y escribilo acá. vol va de 0 a 1. */
