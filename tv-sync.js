@@ -46,7 +46,7 @@ function gsave(){try{if(G)sessionStorage.setItem(GK,JSON.stringify(G));else sess
 function gAct(){return !!(G&&sala&&G.sala===sala)}
 function rid(){return Math.random().toString(36).slice(2,7)}
 function hostRow(estado){W.send(sala,{modo:"grupo",edicion:G.ed,datos:{estado:estado}})}
-function loop(){clearInterval(t);if(!sala)return;last="";t=setInterval(function(){if(window.__roscoOn)return;if(!gAct()&&qs.get("g")==="1")return;var s=snap();if(!s)return;var k=JSON.stringify(s);if(k===last)return;last=k;
+function loop(){clearInterval(t);if(!sala)return;last="";t=setInterval(function(){if(window.__roscoOn||Date.now()<(window.__pausa||0))return;if(!gAct()&&qs.get("g")==="1")return;var s=snap();if(!s)return;var k=JSON.stringify(s);if(k===last)return;last=k;
  if(gAct()){if(s.modo==="inicio")return;W.send(sala+":p-"+G.pid,{modo:"jugador",edicion:s.edicion,datos:Object.assign({},s.datos,{nombre:G.nombre,color:G.color,pid:G.pid,foto:G.foto||""})})}else W.send(sala,s)},600)}
 function selfie(file,cb){try{var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),z=96,m=Math.min(im.width,im.height);c.width=c.height=z;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);cb(c.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(file)}catch(e){}}
 function joinModal(host){var m=document.createElement("div");m.style.cssText="position:fixed;top:0;right:0;bottom:0;left:0;z-index:100003;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px";
@@ -62,11 +62,11 @@ function gHtml(){if(!sala)return"";var bs="display:block;width:100%;margin-top:8
  else h+='<div style="font-weight:600">👥 Cata en grupo · '+G.nombre+'</div><div style="color:#b9ad9d;font-size:13px">Catá a tu ritmo: la tele muestra tu avance.</div><button id="gl" style="'+bs2+'">Salir del grupo</button>';
  if(window.WARHOLA_ROSCO&&(!gAct()||G.host))h+='<button id="gr" style="'+bs+'">🎲 Jugar al Rosco Warhola</button>';return h+'</div>'}
 function gBind(msg){var q=function(i){return box.querySelector(i)};
- if(q("#gr"))q("#gr").onclick=function(){box.style.display="none";window.__roscoOn=true;WARHOLA_ROSCO.open({send:function(d){W.send(sala,{modo:"rosco",datos:d})},exit:function(){window.__roscoOn=false;W.send(sala,{modo:"portada"});last=""}})};
+ if(q("#gr"))q("#gr").onclick=function(){box.style.display="none";window.__roscoOn=true;WARHOLA_ROSCO.open({send:function(d){W.send(sala,{modo:"rosco",datos:d})},exit:function(){W.send(sala,{modo:"salir"});setTimeout(function(){W.send(sala,{modo:"salir"})},1500);window.__pausa=Date.now()+4300;window.__roscoOn=false;last=""}})};
  if(q("#gg"))q("#gg").onclick=function(){box.style.display="none";joinModal(true)};
  if(q("#gs"))q("#gs").onclick=function(){hostRow("jugando");msg("La cata empezó en la tele ✓")};
  if(q("#gf"))q("#gf").onclick=function(){hostRow("final");msg("Mostrando los resultados en la tele ✓")};
- if(q("#gx"))q("#gx").onclick=function(){W.send(sala,{modo:"portada"});G=null;gsave();loop();render()};
+ if(q("#gx"))q("#gx").onclick=function(){W.send(sala,{modo:"salir"});setTimeout(function(){W.send(sala,{modo:"salir"})},1500);window.__pausa=Date.now()+4300;G=null;gsave();last="";loop();render()};
  if(q("#gl"))q("#gl").onclick=function(){try{W.send(sala+":p-"+G.pid,{modo:"jugador",edicion:G.ed,datos:{salio:1,pid:G.pid,nombre:G.nombre,color:G.color}})}catch(e){}G=null;gsave();try{localStorage.removeItem(K)}catch(e){}sala="";clearInterval(t);paint();render()}}
 var btn=document.createElement("div"),box=document.createElement("div"),pos=null;
 try{pos=JSON.parse(localStorage.getItem(P)||"null")}catch(e){}
@@ -80,7 +80,7 @@ function render(){box.innerHTML='<div style="font-weight:600;margin-bottom:6px">
  +'<button id="tvq" style="width:100%;padding:11px;margin-bottom:10px;background:#caa055;color:#0d0b0a;border:0;border-radius:8px;font:600 15px system-ui">📷 Escanear el QR de la tele</button><div style="color:#b9ad9d;margin-bottom:6px">O hacelo a mano:</div><div style="color:#b9ad9d">1. En la tele (o la compu) abrí esta dirección:</div><input id="tvu" readonly value="'+TVURL+'" style="width:100%;margin:6px 0;padding:8px;background:#0d0b0a;color:#f5eedf;border:1px solid #3a2f27;border-radius:8px;font:12px system-ui"><button id="tvc" style="width:100%;padding:9px;margin-bottom:10px;background:#caa055;color:#0d0b0a;border:0;border-radius:8px;font:600 14px system-ui">Copiar dirección</button>'
  +'<div style="color:#b9ad9d">2. Escribí el código que aparece en la pantalla:</div><input id="tvk" maxlength="8" autocapitalize="characters" placeholder="CÓDIGO" style="width:100%;margin:6px 0;padding:10px;background:#0d0b0a;color:#f5eedf;border:1px solid #3a2f27;border-radius:8px;font:600 18px system-ui;letter-spacing:.25em;text-transform:uppercase"><button id="tvg" style="width:100%;padding:9px;background:#caa055;color:#0d0b0a;border:0;border-radius:8px;font:600 14px system-ui">Conectar</button>'
  +(sala?'<button id="tvd" style="width:100%;padding:8px;margin-top:8px;background:none;color:#b9ad9d;border:1px solid #3a2f27;border-radius:8px;font:13px system-ui">Desconectar</button>':'')
- +'<div id="tvm" style="margin-top:8px;font-size:12px;color:#b9ad9d"></div><div style="margin-top:6px;font-size:11px;color:#6f6558">conexión tele v22</div>';
+ +'<div id="tvm" style="margin-top:8px;font-size:12px;color:#b9ad9d"></div><div style="margin-top:6px;font-size:11px;color:#6f6558">conexión tele v23</div>';
  function msg(m){box.querySelector("#tvm").textContent=m}
  gBind(msg);
  box.querySelector("#tvc").onclick=function(){var i=box.querySelector("#tvu");function ok(){msg("Dirección copiada ✓")}
