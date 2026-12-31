@@ -1,6 +1,6 @@
 -- WARHOLA · Dream Objects (productos nuevos de la tienda) y sus fotos
 -- Cómo usarlo: en Supabase abrí "SQL Editor", pegá TODO este texto y tocá "Run".
--- El email de abajo (aparece 5 veces) tiene que ser el MISMO con el que entrás al panel de la app.
+-- El email de abajo (aparece 8 veces) tiene que ser el MISMO con el que entrás al panel de la app.
 -- Si usás otro, buscá taliadimari@gmail.com y reemplazalo por el tuyo en todas las líneas. Se puede correr de nuevo sin problema.
 
 -- 1) La tabla de productos
@@ -62,4 +62,25 @@ create policy "tienda fotos borrar admin" on storage.objects
   using (bucket_id = 'tienda' and lower(auth.jwt() ->> 'email') = lower('taliadimari@gmail.com'));
 
 -- Avisa a Supabase que recargue la estructura
+notify pgrst, 'reload schema';
+
+-- 3) Fotos extra de las bebidas que ya existen (se suman a la foto de la botella)
+create table if not exists public.tienda_fotos (
+  id text primary key,
+  fotos jsonb not null default '[]'::jsonb,
+  actualizado timestamptz not null default now()
+);
+
+alter table public.tienda_fotos enable row level security;
+
+drop policy if exists "fotos lectura publica" on public.tienda_fotos;
+create policy "fotos lectura publica" on public.tienda_fotos
+  for select to anon, authenticated using (true);
+
+drop policy if exists "fotos escritura admin" on public.tienda_fotos;
+create policy "fotos escritura admin" on public.tienda_fotos
+  for all to authenticated
+  using (lower(auth.jwt() ->> 'email') = lower('taliadimari@gmail.com'))
+  with check (lower(auth.jwt() ->> 'email') = lower('taliadimari@gmail.com'));
+
 notify pgrst, 'reload schema';
